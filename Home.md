@@ -1,7 +1,20 @@
-Welcome to the AC_Control_Arduino_COMP11061 wiki!
+# AC control system
 
-Inroduction....
-## IoT hardware Platform
+This Project is about building a air condition (AC) control System. The project is decided in two parts:
+* IoT sensor node 
+* Raspbarry Pi with RedNode as Broker
+
+The systems has following aims:
+1. Record the temperature/pressure in the growing area.
+2. Record the temperature in the equipment room.
+3. Record entry to the equipment room.
+4. If the temperature difference is more than 2˚Centigrade then either heating or cooling of the equipment room is performed.
+5. Report and record the results to a suitable IoT management system.
+6. The IoT management system (Dashboard) shows the status of the air conditioning system and can remotely override the POC hardware
+
+## Index
+
+## IoT sensor node hardware platform
 In order to meet the requirements we need a hardware platform which is able to:
 ### Requirements
 * Connect to a Wlan or LAN
@@ -20,6 +33,9 @@ In order to meet the requirements we need a hardware platform which is able to:
 **Disadvantages:** A bit more expensive than the ESP8266.
 
 **Final decision and justification:** The Sparkfun ESP32 Thing with the ESP32 will be used to realize this project. It has most pins available and it has a fully integrated Wlan module. The project AC control will maybe get LCD panel and more sensors later. With the ESP32 more pins will be available for later extensions. The ESP is as well documented and most libraries can be used from the Arduino IDE. It is just a bit more expensive but offers the most pins and performances most compact compared to the other two options.
+
+### Schematics/Pin mapping Sparkfun ESP 32 Thing
+![Image](http://www.kreuzer-landshut.de/esp32pin)
 
 ### Installing Arduino IDE with Sprakfun ESP32 Thing support
 We will now install the Arduino Software/IDE on a Windows 10 PC with support for the ESP32.
@@ -46,11 +62,12 @@ We need to include a library in order to use the ESP32 within the Arduino IDE. F
 5. Copy and paste all files from the unpacked .zip file form step 2 in the "esp32" folder created in step 4. You need to have administrator permissions:<br>
 ![Image](http://www.kreuzer-landshut.de/i1)
 ![Image](http://www.kreuzer-landshut.de/i2)
-6. Browse to the `..\esp32\tools` folder and double click "get.exe" in order to run the file. Make sure to run it with administrator rights. 
+6. Browse to the folder `..\esp32\tools` and double click "get.exe" in order to run the file. Make sure to run it with administrator rights. 
 ![Image](http://www.kreuzer-landshut.de/i3)
 6. The following window will pop up, after the window closes again we need to restart the PC and the Arduino IDE installation is ready to use with a ESP32.
 ![Image](http://www.kreuzer-landshut.de/i4)
-
+7. Got in the menu to "Tools>Board" and chose "SparkFun ESP32 Thing"
+8. Last step: Chose the right port under "Tools>Port". You can check the port of your board in the device manager.
 
 ## Control Outputs (LEDs) for AC
 A red and blue LED will indicate if the AC is cooling or heating. The same outputs will be used to drive the relai for switching the AC on/off cooling/heating. This will be connected be the technicians of the AC.
@@ -136,14 +153,14 @@ Equipment room sensor:
 ### Preparing Arduino IDE / adding Libraries (DHT11)
 We need to include a library in order to use the DHT11 within the Arduino IDE. Following steps are showing how to do this easily (if a person is familiar with github commands you can of course use the command line to include the library, for low barrier access use this howto): 
 <br><br>
-1. Donwload zip file from here: [DHT-sensor-library-master.zip](https://github.com/adafruit/DHT-sensor-library/archive/master.zip)<br>
-2. Unpack the .zip file to any location on your PC<br>
-3. Browse to the "libraries" folder of your Arduino IDE. This folder is usually located in the program folder of the Arduino IDE. For Windows 10 users it is usually to find under this path:<br>
-```C:\Program Files (x86)\Arduino\libraries```<br>
-4. Create a new Folder named "DHT":<br>
-```C:\Program Files (x86)\Arduino\libraries\DHT```<br>
+1. Donwload zip file from here: [DHT-sensor-library-master.zip](https://github.com/adafruit/DHT-sensor-library/archive/master.zip)
+2. Unpack the .zip file to any location on your PC
+3. Browse to the "libraries" folder of your Arduino IDE. This folder is usually located in the program folder of the Arduino IDE. For Windows 10 users it is usually to find under this path:
+```C:\Program Files (x86)\Arduino\libraries```
+4. Create a new Folder named "DHT":
+```C:\Program Files (x86)\Arduino\libraries\DHT```
 5. Copy and paste all files from the unpacked .zip file form step 2 in the "DHT" folder created in step 4:<br>
-![DHTlibrary](http://www.kreuzer-landshut.de/DHT11library)<br>
+![DHTlibrary](http://www.kreuzer-landshut.de/DHT11library)
 6. Open the Arduino IDE and go to Sketch>IncludeLibrary>Manage Libraries.
 ![DHTlib2](http://www.kreuzer-landshut.de/DHT11library2)
 We need to add the "Adafruit Unified Sensor" by Adafruit in addition to the library file of the DHT11:
@@ -264,3 +281,14 @@ client.publish("AcControl/Status/RFID", msg);
 * `Serial.print("RFID scanned: ");` and `Serial.println(rfidIDString);` are sending the RFID ID to the Debug UART.
 * `rfidIDString.toCharArray(msg, rfidIDString.length()+1);` is filling the `msg` in the right format for sending it via `client.publish("AcControl/Status/RFID", msg);`
 * The ID of the RFID card can be received under the topic "AcControl/Status/RFID" within the MQTT server environment.
+
+## Receiving and sending data to a Broker via Wlan
+
+1. We need to add the libraries for the Wlan and MQTT support. Donwload zip file from here: [https://github.com/knolleary/pubsubclient/archive/master.zip](https://github.com/knolleary/pubsubclient/archive/master.zip)
+2. Unpack the .zip file to any location on your PC
+3. Browse to the "libraries" folder of your Arduino IDE. This folder is usually located in the program folder of the Arduino IDE. For Windows 10 users it is usually to find under this path:
+```C:\Program Files (x86)\Arduino\libraries```
+4. Create a new Folder named "pubsubclient":
+```C:\Program Files (x86)\Arduino\libraries\pubsubclient```
+5. Copy and paste all files from the unpacked .zip file form step 2 in the "pubsubclient" folder created in step 4:<br>
+![DHTlibrary](http://www.kreuzer-landshut.de/w1)
