@@ -184,18 +184,14 @@ We need to supply the RFID-RC522 module with power. We need also to connect the 
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
 
-![DHT11lib3](http://www.kreuzer-landshut.de/rfidpin)
-
-
+![DHT11lib3](http://www.kreuzer-landshut.de/rfidpin2)
 ### Preparing Arduino IDE / adding Libraries (MFRC522)
 We need to include a library in order to use the DHT11 within the Arduino IDE. Following steps are showing how to do this:
 <br><br>
-
 1. Open the Arduino IDE and go to Sketch>IncludeLibrary>Manage Libraries.
 ![DHTlib2](http://www.kreuzer-landshut.de/DHT11library2)
 ![rfidlib](http://www.kreuzer-landshut.de/rfidlib)
 2. Now, we can use the DHT in our Sketch.
-
 ### Code
 First include the library by:
 ```C++
@@ -203,13 +199,11 @@ First include the library by:
 #include <MFRC522.h>
 ```
 Next we define the data pins:
-
 ```C++
 #define RST_PIN 22
 #define SS_PIN 5
 MFRC522 rfidSensor(SS_PIN, RST_PIN);
 ```
-
 In the "void setup()" method we need to initialize the SPI and sensor by:
 ```C++
 SPI.begin();//start SPI for RFID sensor
@@ -239,13 +233,8 @@ client.publish("AcControl/Status/RFID", msg);
 }
 ```
 * `rfidSensor.PICC_IsNewCardPresent()` returns true if a new card is present. `rfidSensor.PICC_ReadCardSerial()` returns true if a new card has been read.
- 
 * If both function are returning true the ID of the card will be read to `rfidID` integer by `rfidID = (uint32_t) rfidSensor.uid.uidByte[0] << 24;`,`rfidID |= (uint32_t) rfidSensor.uid.uidByte[1] << 16;`,`rfidID |= (uint32_t) rfidSensor.uid.uidByte[2] << 8;`,`rfidID |= (uint32_t) rfidSensor.uid.uidByte[3];`.
-
 * `rfidSensor.PICC_HaltA();` will prevent the RFID scanner to multiply read a card while it is in receiving range.
-
 * `Serial.print("RFID scanned: ");` and `Serial.println(rfidIDString);` are sending the RFID ID to the Debug UART.
-
 * `rfidIDString.toCharArray(msg, rfidIDString.length()+1);` is filling the `msg` in the right format for sending it via `client.publish("AcControl/Status/RFID", msg);`
-
 * The ID of the RFID card can be received under the topic "AcControl/Status/RFID" within the MQTT server environment.
