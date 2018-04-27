@@ -27,12 +27,12 @@ We need to include a library in order to use the DHT11 within the Arduino IDE. F
 <br><br>
 1. Donwload zip file from here: [DHT-sensor-library-master.zip](https://github.com/adafruit/DHT-sensor-library/archive/master.zip)<br>
 2. Unpack the .zip file with to any location on your PC<br>
-3. Browse to the "libraries" folder of your Arduino IDE. This folder is usually located in the program folder of the Arduino IDE. For Windows 10 it is usually to find under this path:
+3. Browse to the "libraries" folder of your Arduino IDE. This folder is usually located in the program folder of the Arduino IDE. For Windows 10 it is usually to find under this path:<br>
 ```C:\Program Files (x86)\Arduino\libraries```<br>
-4. Create a new Folder named "DHT":
+4. Create a new Folder named "DHT":<br>
 ```C:\Program Files (x86)\Arduino\libraries\DHT```<br>
-5. Copy and paste all files from the unpacked .zip file form step 2 in the "DHT" folder created in step 4:
-![Test](https://photos.google.com/photo/AF1QipOjDJu3_TpOD0CMp17m9ryC_zotzwWUm0ELJtYx)
+5. Copy and paste all files from the unpacked .zip file form step 2 in the "DHT" folder created in step 4:<br>
+HIER KEIN BILD
 
 
 
