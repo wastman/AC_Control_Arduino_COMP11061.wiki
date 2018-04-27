@@ -32,7 +32,4 @@ We need to include a library in order to use the DHT11 within the Arduino IDE. F
 4. Create a new Folder named "DHT":<br>
 ```C:\Program Files (x86)\Arduino\libraries\DHT```<br>
 5. Copy and paste all files from the unpacked .zip file form step 2 in the "DHT" folder created in step 4:<br>
-![DHT library](<iframe src="https://onedrive.live.com/embed?cid=44ED691E0420E709&resid=44ED691E0420E709%215810&authkey=AK4ueFdsV-VoXsY" width="165" height="128" frameborder="0" scrolling="no"></iframe>)
-<iframe src="https://onedrive.live.com/embed?cid=44ED691E0420E709&resid=44ED691E0420E709%215810&authkey=AK4ueFdsV-VoXsY" width="165" height="128" frameborder="0" scrolling="no"></iframe>
-
-kalsdkajskal
+![DHT library](https://onedrive.live.com/embed?cid=44ED691E0420E709&resid=44ED691E0420E709%215810&authkey=AK4ueFdsV-VoXsY)
