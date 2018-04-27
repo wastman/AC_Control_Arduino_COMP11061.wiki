@@ -21,9 +21,35 @@ In order to meet the requirements we need a hardware platform which is able to:
 
 **Final decision and justification:** The Sparkfun ESP32 Thing with the ESP32 will be used to realize this project. It has most pins available and it has a fully integrated Wlan module. The project AC control will maybe get LCD panel and more sensors later. With the ESP32 more pins will be available for later extensions. The ESP is as well documented and most libraries can be used from the Arduino IDE. It is just a bit more expensive but offers the most pins and performances most compact compared to the other two options.
 
-### Preparing Arduino IDE
+### Installing Arduino IDE with Sprakfun ESP32 Thing support
+We will now install the Arduino Software/IDE on a Windows 10 PC with support for the ESP32.
 
+1. Download and install the latest Arduino Software (IDE) from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software)
+2. Download and install Python 2.X.XX software from [https://www.python.org/downloads/](https://www.python.org/downloads/) Follow the installation like shown in the screenshots:<br>
+![Image](http://www.kreuzer-landshut.de/p1)
+![Image](http://www.kreuzer-landshut.de/p2)
+![Image](http://www.kreuzer-landshut.de/p3)
+![Image](http://www.kreuzer-landshut.de/p4)
+![Image](http://www.kreuzer-landshut.de/p5)
+<br>
 
+#### Preparing Arduino IDE / adding Libraries (ESP32)
+We need to include a library in order to use the ESP32 within the Arduino IDE. Following steps are showing how to do this easily (if a person is familiar with github commands you can of course use the command line to include the library, for low barrier access use this howto): 
+<br><br>
+
+1. Donwload zip file from here: [https://github.com/espressif/arduino-esp32/archive/master.zip](https://github.com/espressif/arduino-esp32/archive/master.zip)
+2. Unpack the .zip file to any location on your PC
+3. Browse to the "hardware" folder of your Arduino IDE. This folder is usually located in the program folder of the Arduino IDE. For Windows 10 users it is usually to find under this path:
+`C:\Program Files (x86)\Arduino\libraries`
+4. Create a new Folder named "espressif" and create another folder in this folder named "esp32":
+`C:\Program Files (x86)\Arduino\hardware\espressif\esp32`
+5. Copy and paste all files from the unpacked .zip file form step 2 in the "esp32" folder created in step 4. You need to have administrator permissions:<br>
+![Image](http://www.kreuzer-landshut.de/i1)
+![Image](http://www.kreuzer-landshut.de/i2)
+6. Browse to the `..\esp32\tools` folder and double click "get.exe" in order to run the file. Make sure to run it with administrator rights. 
+![Image](http://www.kreuzer-landshut.de/i3)
+6. The following window will pop up, after the window closes again we need to restart the PC and the Arduino IDE installation is ready to use with a ESP32.
+![Image](http://www.kreuzer-landshut.de/i4)
 
 
 ## Control Outputs (LEDs) for AC
