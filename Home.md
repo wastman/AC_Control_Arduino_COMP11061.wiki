@@ -1,6 +1,72 @@
 Welcome to the AC_Control_Arduino_COMP11061 wiki!
 
 Inroduction....
+## IoT hardware Platform
+In order to meet the requirements we need a hardware platform which is able to:
+### Requirements
+* Connect to a Wlan or LAN
+* Process sensor data
+### Hardware implementation options
+**Using Arduino UNO and a ESP8266 Module** Arduino UNO will manage the sensor data and sent it via UART to a ESP8266 board which will connect to the LAN via a Wlan connection.
+<br>**Advantage:** Relative cheap. Availability of hardware and software tutorials. 
+<br>**Disadvantages:** We need to connect both boards and care of the level shift between 5 volt of the Arduino board and the 3.3 volt ESP8266 board.  
+
+**Using single ESP8266 e.g. WeMos D1** Processing sensor data and Wlan connection will be handled by the ESP8266 chip. 
+<br>**Advantage:** Cheap. Availability of hardware and software tutorials. 
+<br>**Disadvantages:** Available pins are limited. Only one processor core available for Wlan and processing data can have been reported to lead to problems with ISRs (Interrupt Service Routines).
+
+**Using ESP32 e.g. Sparkfun ESP32 Thing** Processing sensor data and Wlan connection will be handled by the ESP32 chip. 
+<br>**Advantage:** Cheap. Availability of hardware and software tutorials. Having more available pins than ESP8266. 14bit instead of 12bit ACD. Two processor cores for better performance.  
+**Disadvantages:** A bit more expensive than the ESP8266.
+
+**Final decision and justification:** The Sparkfun ESP32 Thing with the ESP32 will be used to realize this project. It has most pins available and it has a fully integrated Wlan module. The project AC control will maybe get LCD panel and more sensors later. With the ESP32 more pins will be available for later extensions. The ESP is as well documented and most libraries can be used from the Arduino IDE. It is just a bit more expensive but offers the most pins and performances most compact compared to the other two options.
+
+### Preparing Arduino IDE
+
+
+
+
+## Control Outputs (LEDs) for AC
+A red and blue LED will indicate if the AC is cooling or heating. The same outputs will be used to drive the relai for switching the AC on/off cooling/heating. This will be connected be the technicians of the AC.
+
+### Requirements
+* Indication of COOLING / HEATING
+
+### Hardware implementation options
+Using pins and LEDs with resistors. In this project we can use a breakout board with a RGB LED and pre-installed resistors.<br>
+**Final decision and justification:** The easiest is to use the breakout board with the pre-soldered resisters and therefore we will prefer it ofer single LEDs plus a resistors. 
+
+### Schematics/Pin mapping RGB LED
+We need to connect the red and blue LED (red indicates heating, blue indicates cooling) to the Sparkfun ESP 32 Thing. In addition ground needs to be connected. Be careful and check twice since breakout boards (DHT11) can have different pin layouts. We can use a breadboard or solder the pins together using a wire (better option):
+
+| Sparkfun ESP32 Thing  | RGB LED Breakout |
+| ------------- | ------------- |
+| PIN 25  | Blue LED Anode  |
+| PIN 26  | Red LED Anode  |
+| GND(any)  | Kathode both of LEDs  |
+
+![DHT11lib3](http://www.kreuzer-landshut.de/rgb2)
+
+### Code
+We need to define the pins for the LEDs. To make the code more readable names will be assigned. Pin 25 for the blue LED and pin 26 for the red LED:
+
+```C++
+#define COOL_AC_BLUE_LED 25
+#define HEAT_AC_RED_LED 26
+```
+Both pins need to be defined as outputs:
+```C++
+pinMode(COOL_AC_BLUE_LED, OUTPUT);
+pinMode(HEAT_AC_RED_LED, OUTPUT);
+```
+We can now switch the LEDs on and off as followed:
+```C++
+digitalWrite(HEAT_AC_RED_LED, HIGH);//switching the red LED on
+digitalWrite(HEAT_AC_RED_LED, LOW);//switching the red LED off
+digitalWrite(HEAT_AC_BLUE_LED, HIGH);//switching the blue LED on
+digitalWrite(HEAT_AC_BLUE_LED, LOW);//switching the blue LED off
+```
+Since the AC will be connected to these outputs also the AC will switch on/off the cooling/heating.
 
 ## Temperature Sensor
 The AC control unit needs 2 senors in order to measure the temperature in the equipment and in the greenhouse. 
@@ -38,11 +104,10 @@ Equipment room sensor:
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
 
-![DHT11lib3](http://www.kreuzer-landshut.de/esp32pin)
 ![DHT11lib3](http://www.kreuzer-landshut.de/DHT11pin)
 
 
-### Preparing Arduino IDE / adding Libraries
+### Preparing Arduino IDE / adding Libraries (DHT11)
 We need to include a library in order to use the DHT11 within the Arduino IDE. Following steps are showing how to do this easily (if a person is familiar with github commands you can of course use the command line to include the library, for low barrier access use this howto): 
 <br><br>
 1. Donwload zip file from here: [DHT-sensor-library-master.zip](https://github.com/adafruit/DHT-sensor-library/archive/master.zip)<br>
@@ -59,12 +124,12 @@ We need to add the "Adafruit Unified Sensor" by Adafruit in addition to the libr
 ![DHT11lib3](http://www.kreuzer-landshut.de/DHT11library3)
 7. Now, we can use the DHT in our Sketch.
 
-### Configuration code
+### Code
 First include the library by:
 ```C++
 #include <DHT.h>
 ```
-Next we define the data pin (ESP32 PIN 32) with "#define DHT_PIN_GREENHOUSE 32" for the greenhouse sensor. We are using a DHT11 so wee need to make this clear by "#define DHTTYPE DHT11". Now we can create a new sensor object by "DHT dhtSensorGreenhouse(DHT_PIN_GREENHOUSE, DHTTYPE);".
+Next we define the data pin (ESP32 PIN 32) with `#define DHT_PIN_GREENHOUSE 32` for the greenhouse sensor. We are using a DHT11 so wee need to make this clear by `#define DHTTYPE DHT11`. Now we can create a new sensor object by `DHT dhtSensorGreenhouse(DHT_PIN_GREENHOUSE, DHTTYPE);`.
 
 ```C++
 #define DHT_PIN_GREENHOUSE 32
@@ -76,7 +141,7 @@ We will do the same for the equipment room sensor. The only difference is that w
 #define DHT_PIN_EQUIPMENT 33
 DHT dhtSensorEquipment(DHT_PIN_EQUIPMENT, DHTTYPE);
 ```
-In the "void setup()" method we need to start the sensor by:
+In the `void setup()` method we need to start the sensor by:
 ```C++
 dhtSensorGreenhouse.begin();
 dhtSensorEquipment.begin();
@@ -91,3 +156,96 @@ tempratureDHTGreenhouse = dhtSensorGreenhouse.readTemperature();
 humidityDHTGreenhouse = dhtSensorGreenhouse.readHumidity();
 tempratureDHTEquipment = dhtSensorEquipment.readTemperature();
 ```
+
+## RFID Sensor
+The AC control unit needs a RFID scanner access control of the equipment room. 
+### Requirements
+The temperature sensor should meet follow requirements for the AC control:
+* Reading RFID crads
+* Inexpensive
+* Easy to wire and compatible with Arduino IDE and ESP32
+### Hardware implementation options
+**RFID-RC522 Module** This module is connected via SPI by default. Serial interface is also possible.  
+<br>**Advantage:** Easy to use and highly available. Libraries and example for Arduino available.  
+<br>**Disadvantages:** By using SPI a relatively high amounts of pins needs to be used    
+
+**Final decision and justification:** A RFID-RC522 module is chosen since, compared to other RFID scanner module it is inexpensive and highly available. It is brought used by the community and therefore has a lot of tutorials and examples. 
+
+### Schematics/Pin mapping RFID-RC522 module
+We need to supply the RFID-RC522 module with power. We need also to connect the data SPI data pins with the Sparkfun ESP 32 Thing. Be careful and check twice since breakout boards (RFID-RC522) can have different pin layouts. We can use a breadboard or solder the pins together using a wire (better option):
+
+| Sparkfun ESP32 Thing  | RFID-RC522 module |
+| ------------- | ------------- |
+| PIN 18  | SCK  |
+| PIN 19  | MISO  |
+| PIN 23  | MOSI  |
+| PIN 5  | SS  |
+| PIN 22  | RST  |
+| GND(any)  | Ground  |
+| 3V3(any)  | VCC  |
+
+![DHT11lib3](http://www.kreuzer-landshut.de/rfidpin)
+
+
+### Preparing Arduino IDE / adding Libraries (MFRC522)
+We need to include a library in order to use the DHT11 within the Arduino IDE. Following steps are showing how to do this:
+<br><br>
+
+1. Open the Arduino IDE and go to Sketch>IncludeLibrary>Manage Libraries.
+![DHTlib2](http://www.kreuzer-landshut.de/DHT11library2)
+![rfidlib](http://www.kreuzer-landshut.de/rfidlib)
+2. Now, we can use the DHT in our Sketch.
+
+### Code
+First include the library by:
+```C++
+#include <SPI.h>
+#include <MFRC522.h>
+```
+Next we define the data pins:
+
+```C++
+#define RST_PIN 22
+#define SS_PIN 5
+MFRC522 rfidSensor(SS_PIN, RST_PIN);
+```
+
+In the "void setup()" method we need to initialize the SPI and sensor by:
+```C++
+SPI.begin();//start SPI for RFID sensor
+rfidSensor.PCD_Init();//initial RFID Sensor
+```
+Now we can scan RFID tags by using following lines in the main loop:
+```C++
+CheckForRFIDCard();
+```
+In the following `CheckForRFIDCard();` gets explained:
+```C++
+void CheckForRFIDCard(){
+uint32_t rfidID;
+String rfidIDString;
+if (rfidSensor.PICC_IsNewCardPresent() && rfidSensor.PICC_ReadCardSerial() ) {
+rfidID = (uint32_t) rfidSensor.uid.uidByte[0] << 24;
+rfidID |= (uint32_t) rfidSensor.uid.uidByte[1] << 16;
+rfidID |= (uint32_t) rfidSensor.uid.uidByte[2] << 8;
+rfidID |= (uint32_t) rfidSensor.uid.uidByte[3]; 
+rfidSensor.PICC_HaltA();
+rfidIDString = String(rfidID, DEC);
+Serial.print("RFID scanned: ");
+Serial.println(rfidIDString);
+rfidIDString.toCharArray(msg, rfidIDString.length()+1); 
+client.publish("AcControl/Status/RFID", msg);
+ } 
+}
+```
+* `rfidSensor.PICC_IsNewCardPresent()` returns true if a new card is present. `rfidSensor.PICC_ReadCardSerial()` returns true if a new card has been read.
+ 
+* If both function are returning true the ID of the card will be read to `rfidID` integer by `rfidID = (uint32_t) rfidSensor.uid.uidByte[0] << 24;`,`rfidID |= (uint32_t) rfidSensor.uid.uidByte[1] << 16;`,`rfidID |= (uint32_t) rfidSensor.uid.uidByte[2] << 8;`,`rfidID |= (uint32_t) rfidSensor.uid.uidByte[3];`.
+
+* `rfidSensor.PICC_HaltA();` will prevent the RFID scanner to multiply read a card while it is in receiving range.
+
+* `Serial.print("RFID scanned: ");` and `Serial.println(rfidIDString);` are sending the RFID ID to the Debug UART.
+
+* `rfidIDString.toCharArray(msg, rfidIDString.length()+1);` is filling the `msg` in the right format for sending it via `client.publish("AcControl/Status/RFID", msg);`
+
+* The ID of the RFID card can be received under the topic "AcControl/Status/RFID" within the MQTT server environment.
