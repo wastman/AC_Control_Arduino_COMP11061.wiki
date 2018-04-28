@@ -1,14 +1,14 @@
 # AC control system
 
-This Project is about building a air condition (AC) control System. The project is decided in two parts:
+This project is about building an air condition (AC) control system. The project is divided in two parts:
 * IoT sensor node 
-* Raspbarry Pi with RedNode as Broker
+* Raspberry Pi with RedNode as broker
 
-The systems has following aims:
+The system has the following aims:
 1. Record the temperature/pressure in the growing area.
 2. Record the temperature in the equipment room.
 3. Record entry to the equipment room.
-4. If the temperature difference is more than 2˚Centigrade then either heating or cooling of the equipment room is performed.
+4. If the temperature difference is more than 2˚centigrade, then either heating or cooling of the equipment room is performed.
 5. Report and record the results to a suitable IoT management system.
 6. The IoT management system (Dashboard) shows the status of the air conditioning system and can remotely override the POC hardware
 
@@ -20,24 +20,24 @@ In order to meet the requirements we need a hardware platform which is able to:
 * Connect to a Wlan or LAN
 * Process sensor data
 ### Hardware implementation options
-**Using Arduino UNO and a ESP8266 Module** Arduino UNO will manage the sensor data and sent it via UART to a ESP8266 board which will connect to the LAN via a Wlan connection.
-<br>**Advantage:** Relative cheap. Availability of hardware and software tutorials. 
-<br>**Disadvantages:** We need to connect both boards and care of the level shift between 5 volt of the Arduino board and the 3.3 volt ESP8266 board.  
+**Using Arduino UNO and a ESP8266 Module** Arduino UNO will manage the sensor data and send it via UART to a ESP8266 board which will connect to the LAN via a Wlan connection.
+<br>**Advantage:** Relatively cheap. Availability of hardware and software tutorials. 
+<br>**Disadvantages:** We need to connect both boards and take care of the level shift between 5 volt of the Arduino board and the 3.3 volt ESP8266 board.  
 
 **Using single ESP8266 e.g. WeMos D1** Processing sensor data and Wlan connection will be handled by the ESP8266 chip. 
 <br>**Advantage:** Cheap. Availability of hardware and software tutorials. 
-<br>**Disadvantages:** Available pins are limited. Only one processor core available for Wlan and processing data can have been reported to lead to problems with ISRs (Interrupt Service Routines).
+<br>**Disadvantages:** Available pins are limited. Only one processor core available for Wlan and processing data has been reported to lead to problems with ISRs (Interrupt Service Routines).
 
 **Using ESP32 e.g. Sparkfun ESP32 Thing** Processing sensor data and Wlan connection will be handled by the ESP32 chip. 
 <br>**Advantage:** Cheap. Availability of hardware and software tutorials. Having more available pins than ESP8266. 14bit instead of 12bit ACD. Two processor cores for better performance.  
 **Disadvantages:** A bit more expensive than the ESP8266.
 
-**Final decision and justification:** The Sparkfun ESP32 Thing with the ESP32 will be used to realize this project. It has most pins available and it has a fully integrated Wlan module. The project AC control will maybe get LCD panel and more sensors later. With the ESP32 more pins will be available for later extensions. The ESP is as well documented and most libraries can be used from the Arduino IDE. It is just a bit more expensive but offers the most pins and performances most compact compared to the other two options.
+**Final decision and justification:** The Sparkfun ESP32 Thing with the ESP32 will be used to realize this project. It has most pins available and it has a fully integrated Wlan module. The project AC control will maybe get an LCD panel and more sensors later. With the ESP32 more pins will be available for later extensions. The ESP32 is as well documented as the ESP8266 and most libraries can be used from the Arduino IDE. It is just a bit more expensive, but offers the most pins and performances, and is also very compact.
 
 ### Schematics/Pin mapping Sparkfun ESP 32 Thing
 ![Image](http://www.kreuzer-landshut.de/esp32pin)
 
-### Installing Arduino IDE with Sprakfun ESP32 Thing support
+### Installing Arduino IDE with Sparkfun ESP32 Thing support
 We will now install the Arduino Software/IDE on a Windows 10 PC with support for the ESP32.
 
 1. Download and install the latest Arduino Software (IDE) from [https://www.arduino.cc/en/Main/Software](https://www.arduino.cc/en/Main/Software)
