@@ -384,4 +384,109 @@ timerAttachInterrupt(updateTimer, &UpdateTimerInterrupt, true);
 timerAlarmWrite(updateTimer,1000000, true);
 timerAlarmEnable(updateTimer);
 ```
-The processor speed of 80 MHz will be divided by 80 . 
+The processor speed of 80 MHz will be divided by 80. After 10000000 periods a timer interrupt ISR will be executed:
+```C++
+void UpdateTimerInterrupt(){
+updateMeasurement = true;
+}
+```
+This will lead that in the main loop following statement gets true and `UpdateMeasurement()` will be executed
+```C++
+if (updateMeasurement == true){
+  UpdateMeasurement();
+}
+```
+Since the `UpdateMeasurement()` and therefore should not be within a ISR. This is way it is done over the main loop in order to not block the ESP32 to long within a ISR. In `UpdateMeasurement()` will update all sensor measurements and decides depending on the mode if the AC gets switched on or off. It also sends data back to the MQTT server to report the current status of the AC control. If a senor ERROR is recognized the method will report this and skip to the end. Within 1 second the next try will be preformed and therefore its should be no problem for the system.  
+```C++
+void UpdateMeasurement() {
+float tempratureDHTGreenhouse;
+float humidityDHTGreenhouse;
+float tempratureDHTEquipment;
+
+//getting greenhouse values (temp,hum) 
+tempratureDHTGreenhouse = dhtSensorGreenhouse.readTemperature();
+humidityDHTGreenhouse = dhtSensorGreenhouse.readHumidity();
+
+//getting greenhouse value (temp)
+tempratureDHTEquipment = dhtSensorEquipment.readTemperature();
+
+if (isnan(tempratureDHTGreenhouse) || isnan(humidityDHTGreenhouse) || isnan(tempratureDHTEquipment)){
+Serial.println("Sensor Error");
+client.publish("AcControl/Status/Sensor", "ERROR");
+} else {
+client.publish("AcControl/Status/Sensor", "ONLINE");
+
+//Sending mqtt
+snprintf (msg, 20, "%lf", tempratureDHTGreenhouse);
+client.publish("AcControl/Status/TempratureGreenhouse", msg);
+
+snprintf (msg, 20, "%lf", humidityDHTGreenhouse);
+client.publish("AcControl/Status/HumidityGreenhouse", msg);
+
+snprintf (msg, 20, "%lf", tempratureDHTEquipment);
+client.publish("AcControl/Status/TempratureEquipmentroom", msg);
+
+Serial.print("Greenhouse ");
+Serial.print(tempratureDHTGreenhouse); 
+Serial.print(" ");
+Serial.print(humidityDHTGreenhouse);
+Serial.print(" Equipment "); 
+Serial.print(tempratureDHTEquipment);
+
+switch (modeAcControl){ 
+  case AUTO:
+    Serial.print(" Mode:Auto ");
+    client.publish("AcControl/Status/Mode", "AUTO");
+    if ( tempratureDHTGreenhouse < tempratureDHTEquipment-2){
+      digitalWrite(COOL_AC_BLUE_LED, HIGH);
+      digitalWrite(HEAT_AC_RED_LED, LOW);
+      client.publish("AcControl/Status/Heat", "OFF");
+      client.publish("AcControl/Status/Cool", "ON");
+      Serial.println("Heat:OFF Cool:ON");
+  } else if ( tempratureDHTGreenhouse > tempratureDHTEquipment+2){
+      digitalWrite(HEAT_AC_RED_LED, HIGH);
+      digitalWrite(COOL_AC_BLUE_LED, LOW);
+      client.publish("AcControl/Status/Heat", "ON");
+      client.publish("AcControl/Status/Cool", "OFF");
+      Serial.println("Heat:ON Cool:OFF");
+  } else {
+      digitalWrite(HEAT_AC_RED_LED, LOW);
+      digitalWrite(COOL_AC_BLUE_LED, LOW);
+      client.publish("AcControl/Status/Heat", "OFF");
+      client.publish("AcControl/Status/Cool", "OFF");
+      Serial.println("Heat:OFF Cool:OFF");
+   }
+  break;
+  case HEAT:
+    Serial.print(" Mode:Heat ");
+    client.publish("AcControl/Status/Mode", "HEAT");
+    digitalWrite(HEAT_AC_RED_LED, HIGH);
+    digitalWrite(COOL_AC_BLUE_LED, LOW);
+    client.publish("AcControl/Status/Heat", "ON");
+    client.publish("AcControl/Status/Cool", "OFF");
+    Serial.println("Heat:ON Cool:OFF");
+  break;
+  case COOL:
+    Serial.print(" Mode:Cool ");
+    client.publish("AcControl/Status/Mode", "COOL");
+    digitalWrite(COOL_AC_BLUE_LED, HIGH);
+    digitalWrite(HEAT_AC_RED_LED, LOW);
+    client.publish("AcControl/Status/Heat", "OFF");
+    client.publish("AcControl/Status/Cool", "ON");
+    Serial.println("Heat:OFF Cool:ON");
+  break;
+  case OFF:
+    Serial.print(" Mode:Off ");
+    client.publish("AcControl/Status/Mode", "OFF");
+    digitalWrite(COOL_AC_BLUE_LED, LOW);
+    digitalWrite(HEAT_AC_RED_LED, LOW);
+    client.publish("AcControl/Status/Heat", "OFF");
+    client.publish("AcControl/Status/Cool", "OFF");
+    Serial.println("Heat:OFF Cool:OFF");
+  break;
+}
+}
+updateMeasurement = false;
+}
+```
+Now we are all set to install the system in a real environment.
