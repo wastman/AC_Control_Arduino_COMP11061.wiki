@@ -282,7 +282,7 @@ client.publish("AcControl/Status/RFID", msg);
 * `rfidIDString.toCharArray(msg, rfidIDString.length()+1);` is filling the `msg` in the right format for sending it via `client.publish("AcControl/Status/RFID", msg);`
 * The ID of the RFID card can be received under the topic "AcControl/Status/RFID" within the MQTT server environment.
 
-## Receiving and sending data to a Broker via Wlan
+## Receiving and sending data to a Broker by Wlan
 
 1. We need to add the libraries for the Wlan and MQTT support. Donwload zip file from here: [https://github.com/knolleary/pubsubclient/archive/master.zip](https://github.com/knolleary/pubsubclient/archive/master.zip)
 2. Unpack the .zip file to any location on your PC
@@ -292,3 +292,79 @@ client.publish("AcControl/Status/RFID", msg);
 ```C:\Program Files (x86)\Arduino\libraries\pubsubclient```
 5. Copy and paste all files from the unpacked .zip file form step 2 in the "pubsubclient" folder created in step 4:<br>
 ![DHTlibrary](http://www.kreuzer-landshut.de/w1)
+### Code
+First include the library by:
+```C++
+#include <WiFi.h>
+#include <PubSubClient.h>
+```
+We need to define the Wlan connection. Therefore we need the password and the name (ssid) of the network.
+```C++
+const char* ssid = "WlanWastman";
+const char* password = "kreuzer1908";
+const char* mqtt_server = "192.168.178.233";
+WiFiClient espClient;
+PubSubClient client(espClient);
+```
+In order to connect the ESP32 we need to start the Wlan connection and the MQTT server:
+```C++
+//connecting with wifi
+wificonnect();
+//connecting with mqtt
+client.setServer(mqtt_server, 1883);//MQTT server with IPaddress,port
+client.setCallback(receivedCallback);//receivedCallback function invoked client received subscribed topic
+mqttconnect();
+```
+In the `void loop()` we check if the Wlan connection and the MQTT server connection is online. If not the ESP32 will try to reconnect:
+```C++
+//reconnect wifi if not connected
+if (WiFi.status() != WL_CONNECTED){
+  wificonnect();
+}
+//reconnect mqtt if not connected
+if (!client.connected()) {
+  mqttconnect();
+}
+```
+To receive messages we need to integrate following in the main loop:
+```C++
+//Check for mqtt msg
+client.loop();
+```
+When a message gets received the  void `void receivedCallback` method will be called. Depending on the number received the if statement will set the modus of the AC control (auto,off,heat,cool). In `void mqttconnect()` the topic subscription has been set to "AcControl/Mode" by `client.subscribe(MODE_TOPIC);` and `#define MODE_TOPIC    "AcControl/Mode"`.
+```C++
+//receiving mqtt msg
+void receivedCallback(char* topic, byte* payload, unsigned int length) {
+  String recMsg = "";
+  Serial.print("Message received: ");
+  Serial.println(topic);
+
+//msg receiving
+  for (int i = 0; i < length; i++) {
+    recMsg = recMsg + (char)payload[i];
+  }
+
+if ((char)payload[0] == '1'){
+modeAcControl=AUTO;
+Serial.print("Mode: AUTO");
+}else if ((char)payload[0] == '2'){
+modeAcControl=HEAT;
+Serial.print("Mode: HEAT");
+}else if ((char)payload[0] == '3'){
+modeAcControl=COOL;
+Serial.print("Mode: COOL");
+}else if ((char)payload[0] == '4'){
+modeAcControl=OFF;
+Serial.print("Mode: OFF");
+}else{
+Serial.print("this is no valid command: ");
+Serial.print(recMsg);
+}
+  Serial.println();
+} 
+```
+No that we can receive messages we also need to send data. We can do this e.g. by:
+```C++
+client.publish("AcControl/Status/Mode", "AUTO");
+```
+With the statement `client.publish` and handling over the topic and message, we sending "AUTO" under the topic "AcControl/Status/Mode".
