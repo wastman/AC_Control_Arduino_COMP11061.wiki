@@ -368,3 +368,20 @@ No that we can receive messages we also need to send data. We can do this e.g. b
 client.publish("AcControl/Status/Mode", "AUTO");
 ```
 With the statement `client.publish` and handling over the topic and message, we sending "AUTO" under the topic "AcControl/Status/Mode".
+
+## Hardware Timer Interrupt
+We will use a hardware timer set to a 1 second interval in order to preform ever second:
+* Measure temperature and huminity
+* Processing received data/commands 
+* Comparing the temperature and depending on the current mode switch on/off the AC
+### Set up timer
+In order to use the hardware timer we need to set it up to run a ISR (Interrupt Service Routine).
+```C++
+//update timer interrupt (1s)
+hw_timer_t * updateTimer = NULL;
+updateTimer = timerBegin(0,80,true);
+timerAttachInterrupt(updateTimer, &UpdateTimerInterrupt, true);
+timerAlarmWrite(updateTimer,1000000, true);
+timerAlarmEnable(updateTimer);
+```
+The processor speed of 80 MHz will be divided by 80 . 
