@@ -112,7 +112,7 @@ We need to connect the red and blue LED (red indicates heating, blue indicates c
 | PIN 26  | Red LED Anode  |
 | GND(any)  | Cathode of both LEDs  |
 
-[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#schematicspin-mapping-sparkfun-esp-32-thing)
 
 ![DHT11lib3](http://www.kreuzer-landshut.de/rgb2)
 
@@ -165,7 +165,7 @@ We need to supply the DHT11 with power. We also need to connect the data pin to 
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
 
-[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#schematicspin-mapping-sparkfun-esp-32-thing)
 
 Equipment room sensor:
 
@@ -175,7 +175,7 @@ Equipment room sensor:
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
 
-[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#schematicspin-mapping-sparkfun-esp-32-thing)
 
 ![DHT11lib3](http://www.kreuzer-landshut.de/DHT11pin)
 
@@ -257,7 +257,7 @@ We need to supply the RFID-RC522 module with power. We also need to connect the 
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
 
-[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#schematicspin-mapping-sparkfun-esp-32-thing)
 
 ![DHT11lib3](http://www.kreuzer-landshut.de/rfidpin2)
 ### Preparing Arduino IDE / adding libraries (MFRC522)
