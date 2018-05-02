@@ -1,17 +1,3 @@
-# Introduction AC control system
-
-This project is about building an air condition (AC) control system. The project is divided in two parts:
-* [IoT sensor node, ESP32 based](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki) 
-* [Raspberry Pi with NodeRed](https://github.com/wastman/AC_Control_NodeRed_Flow_COMP11061/wiki)
-
-The system has the following aims:
-1. Record the temperature/pressure in the growing area.
-2. Record the temperature in the equipment room.
-3. Record entry to the equipment room.
-4. If the temperature difference is more than 2˚centigrade, then either heating or cooling of the equipment room is performed.
-5. Report and record the results to a suitable IoT management system.
-6. The IoT management system (Dashboard) shows the status of the air conditioning system and can remotely override the POC hardware
-
 ## Index
 [Introduction AC control system](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#introduction-ac-control-system)
 <br>
@@ -27,6 +13,19 @@ The system has the following aims:
 <br>
 [Hardware timer interrupt and heating/cooling logic](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#hardware-timer-interrupt-and-heatingcooling-logic)
 
+## Introduction AC control system
+
+This project is about building an air condition (AC) control system. The project is divided in two parts:
+* [IoT sensor node, ESP32 based](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki) 
+* [Raspberry Pi with NodeRed](https://github.com/wastman/AC_Control_NodeRed_Flow_COMP11061/wiki)
+
+The system has the following aims:
+1. Record the temperature/pressure in the growing area.
+2. Record the temperature in the equipment room.
+3. Record entry to the equipment room.
+4. If the temperature difference is more than 2˚centigrade, then either heating or cooling of the equipment room is performed.
+5. Report and record the results to a suitable IoT management system.
+6. The IoT management system (Dashboard) shows the status of the air conditioning system and can remotely override the POC hardware
 
 ## IoT sensor node hardware platform
 In order to meet the requirements we need a hardware platform which is able to:
