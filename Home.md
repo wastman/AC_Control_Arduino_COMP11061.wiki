@@ -27,6 +27,15 @@ The system has the following aims:
 5. Report and record the results to a suitable IoT management system.
 6. The IoT management system (Dashboard) shows the status of the air conditioning system and can remotely override the POC hardware
 
+## Video demonstration AC control system
+Video part 1: <br>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=uF1wu88RrfY" target="_blank"><img src="http://img.youtube.com/vi/uF1wu88RrfY/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
+<br>
+Video part 1: <br>
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=o497eGAGmxk" target="_blank"><img src="http://img.youtube.com/vi/o497eGAGmxk/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
+
 ## IoT sensor node hardware platform
 In order to meet the requirements we need a hardware platform which is able to:
 ### Requirements
