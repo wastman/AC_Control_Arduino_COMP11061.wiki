@@ -1,6 +1,8 @@
 ## Index
 [Introduction AC control system](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#introduction-ac-control-system)
 <br>
+[Video demonstration AC control system](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#video-demonstration-ac-control-system)
+<br>
 [IoT sensor node hardware platform](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#iot-sensor-node-hardware-platform)
 <br>
 [Control Outputs (LEDs) for AC](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#control-outputs-leds-for-ac)
@@ -16,7 +18,7 @@
 ## Introduction AC control system
 
 This project is about building an air condition (AC) control system. The project is divided in two parts:
-* [IoT sensor node, ESP32 based](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki) 
+* [IoT sensor node, ESP32 based (current wiki)](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki) 
 * [Raspberry Pi with NodeRed](https://github.com/wastman/AC_Control_NodeRed_Flow_COMP11061/wiki)
 
 The system has the following aims:
