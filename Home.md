@@ -21,13 +21,13 @@ This project is about building an air condition (AC) control system. The project
 * [IoT sensor node, ESP32 based (current wiki)](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki) 
 * [Raspberry Pi with NodeRed](https://github.com/wastman/AC_Control_NodeRed_Flow_COMP11061/wiki)
 
-The system has the following aims:
-1. Record the temperature/pressure in the growing area.
-2. Record the temperature in the equipment room.
-3. Record entry to the equipment room.
-4. If the temperature difference is more than 2˚centigrade, then either heating or cooling of the equipment room is performed.
-5. Report and record the results to a suitable IoT management system.
-6. The IoT management system (Dashboard) shows the status of the air conditioning system and can remotely override the POC hardware
+The AC system has the following purpose:
+1. Recording temperature/pressure in greenhouse
+2. Recording temperature in the equipment room
+3. Recording entry (equipment room)
+4. If the temperature difference is rising above 2˚centigrade, AC (equipment room) heating or cooling
+5. Connects to a IoT management system (Node-RED)
+6. Dashboard, IoT management system shows the status of the AC and can switch/override automatic mode (manual switch on/off heating or cooling
 
 ## Video demonstration AC control system
 Video part 1: <br>
