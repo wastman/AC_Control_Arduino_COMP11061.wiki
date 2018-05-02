@@ -1,8 +1,8 @@
-# AC control system
+# Introduction AC control system
 
 This project is about building an air condition (AC) control system. The project is divided in two parts:
-* IoT sensor node 
-* Raspberry Pi with RedNode as broker
+* [IoT sensor node, ESP32 based](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki) 
+* [Raspberry Pi with NodeRed](https://github.com/wastman/AC_Control_NodeRed_Flow_COMP11061/wiki)
 
 The system has the following aims:
 1. Record the temperature/pressure in the growing area.
@@ -23,7 +23,7 @@ The system has the following aims:
 <br>
 [Receiving and sending data to a broker by Wlan](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#receiving-and-sending-data-to-a-broker-by-wlan)
 <br>
-[Hardware timer interrupt](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#hardware-timer-interrupt)
+[Hardware timer interrupt and heating/cooling logic](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki#hardware-timer-interrupt)
 
 
 ## IoT sensor node hardware platform
@@ -100,6 +100,8 @@ We need to connect the red and blue LED (red indicates heating, blue indicates c
 | PIN 26  | Red LED Anode  |
 | GND(any)  | Cathode of both LEDs  |
 
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
+
 ![DHT11lib3](http://www.kreuzer-landshut.de/rgb2)
 
 ### Code
@@ -151,6 +153,8 @@ We need to supply the DHT11 with power. We also need to connect the data pin to 
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
 
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
+
 Equipment room sensor:
 
 | Sparkfun ESP32 Thing  | DHT11 Breakout Board |
@@ -158,6 +162,8 @@ Equipment room sensor:
 | PIN 33  | Data  |
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
+
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
 
 ![DHT11lib3](http://www.kreuzer-landshut.de/DHT11pin)
 
@@ -238,6 +244,8 @@ We need to supply the RFID-RC522 module with power. We also need to connect the 
 | PIN 22  | RST  |
 | GND(any)  | Ground  |
 | 3V3(any)  | VCC  |
+
+[Pin mapping Sparkfun ESP 32 Thing](https://github.com/wastman/AC_Control_Arduino_COMP11061/wiki/Home/_edit#schematicspin-mapping-sparkfun-esp-32-thing)
 
 ![DHT11lib3](http://www.kreuzer-landshut.de/rfidpin2)
 ### Preparing Arduino IDE / adding libraries (MFRC522)
@@ -381,7 +389,7 @@ client.publish("AcControl/Status/Mode", "AUTO");
 ```
 With the statement `client.publish` and handling over the topic and message, we are sending "AUTO" under the topic "AcControl/Status/Mode".
 
-## Hardware timer interrupt
+## Hardware timer interrupt and heating/cooling logic
 We will use a hardware timer set to a 1 second interval in order to perform every second:
 * Measuring temperature and humidity
 * Processing received data/commands 
