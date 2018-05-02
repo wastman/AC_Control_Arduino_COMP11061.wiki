@@ -34,7 +34,7 @@ Video part 1: <br>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=uF1wu88RrfY" target="_blank"><img src="http://img.youtube.com/vi/uF1wu88RrfY/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 <br>
-Video part 1: <br>
+Video part 2: <br>
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=o497eGAGmxk" target="_blank"><img src="http://img.youtube.com/vi/o497eGAGmxk/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 
